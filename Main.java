@@ -10,6 +10,7 @@ public class Main {
         int column = 0;
         boolean winner = false;
 
+        //setting up board and game
         System.out.println("Welcome to Connect Four!");
         String name1 = IO.readln("What is player 1 name ");
         String name2 = IO.readln("What is player 2 name ");
@@ -38,11 +39,23 @@ public class Main {
                 symbol = "X";
                 System.out.println(name1 + " (X) - Choose a column:");
                 column = in.nextInt();
+                while (!(validMove(board, column))) {
+                    
+                    System.out.println("Invalid Column");
+                    System.out.println("Player 1 (X) - Choose a column:");
+                    column = in.nextInt();
+                }
                 
             } else {
                 symbol = "O";
                 System.out.println(name2 + " (O) - Choose a column:");
                 column = in.nextInt();
+                while (!(validMove(board, column))) {
+                    
+                    System.out.println("Invalid Column");
+                    System.out.println("Player 2 (O) - Choose a column:");
+                    column = in.nextInt();
+                }
                 
 
             }
@@ -68,6 +81,14 @@ public class Main {
             turn = (turn + 1) % 2;
 
         }
+    }
+    //checks to see if the move is valid
+     public boolean validMove(String[][]board, int column) {
+        if (0 >= column || column > 7) {
+            return false;
+        }
+        return board[0][column - 1].equals(".");
+
     }
 }
          
