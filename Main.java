@@ -33,7 +33,7 @@ public class Main {
 
         }
         // 42 pieces in a board so if that many have been placed, the board is full
-        while (curPieces != 42) {
+        while (!winner && curPieces != 42) {
 
             if (turn == 0) {
                 symbol = "X";
@@ -77,8 +77,22 @@ public class Main {
                 IO.println();
 
             }
+            winner = checkForWinner(board, symbol);
+            if (winner) {
+                if (turn == 0) {
+                    IO.println(name1 + " Wins!");
+                }
+                else {
+                    IO.println(name2 + " Wins!");
+                }
+                
 
-            turn = (turn + 1) % 2;
+            } else {
+                turn = (turn + 1) % 2;
+
+
+            }
+
 
         }
     }
@@ -89,6 +103,54 @@ public class Main {
         }
         return board[0][column - 1].equals(".");
 
+    }
+    //checks to see if someone has won
+    public boolean checkForWinner(String[][] board, String symbol) {
+        //checks horizontal winner
+        for (int r = 0; r < board.length; r++) {
+            for (int c = 0; c <= board[0].length - 4; c++) {
+                if (board[r][c].equals(symbol) && board[r][c + 1].equals(symbol)
+                    && board[r][c + 2].equals(symbol) && board[r][c + 3].equals(symbol)) {
+                    return true;
+                }
+
+            }
+                
+        }
+        //checks vertical winner
+        for (int r = 0; r <= board.length - 4; r++) {
+            for (int c = 0; c < board[0].length; c++) {
+                if (board[r][c].equals(symbol) && board[r + 1][c].equals(symbol)
+                    && board[r + 2][c].equals(symbol) && board[r + 3][c].equals(symbol)) {
+                    return true;
+                }
+
+            }
+                
+        }
+        //checks down right diagonal
+        for (int r = 0; r <= board.length - 4; r++) {
+            for (int c = 0; c <= board[0].length - 4; c++) {
+                if (board[r][c].equals(symbol) && board[r + 1][c + 1].equals(symbol)
+                    && board[r + 2][c + 2].equals(symbol) && board[r + 3][c + 3].equals(symbol)) {
+                    return true;
+                }
+
+            }
+                
+        }
+        //checks up right diagonal
+        for (int r = 0; r <= board.length - 4; r++) {
+            for (int c = 3; c < board[0].length; c++) {
+                if (board[r][c].equals(symbol) && board[r + 1][c - 1].equals(symbol)
+                    && board[r + 2][c - 2].equals(symbol) && board[r + 3][c - 3].equals(symbol)) {
+                    return true;
+                }
+
+            }
+                
+        }
+        return false;
     }
 }
          
