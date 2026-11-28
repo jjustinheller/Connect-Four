@@ -1,4 +1,11 @@
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.PrintWriter;
 import java.util.Scanner;
+import java.io.PrintWriter;
+import java.io.FileReader;
+import java.io.FileNotFoundException;
+
 public class Main {
     void main() {
 
@@ -14,6 +21,21 @@ public class Main {
         System.out.println("Welcome to Connect Four!");
         String name1 = IO.readln("What is player 1 name ");
         String name2 = IO.readln("What is player 2 name ");
+
+        PrintWriter pw = null;
+        try {
+            pw = new PrintWriter(new FileOutputStream("out.txt", true));
+
+        } catch (FileNotFoundException e) {
+            IO.println("Could not open file");
+            return;
+        }
+
+        pw.println("Player 1 (X): " + name1);
+        pw.println("Player 2 (X): " + name2);
+
+
+
         IO.println("1 2 3 4 5 6 7");
 
         for (int i = 0; i < board.length; i++) {
@@ -81,9 +103,11 @@ public class Main {
             if (winner) {
                 if (turn == 0) {
                     IO.println(name1 + " Wins!");
+                    pw.println("Winner: " + name1);
                 }
                 else {
                     IO.println(name2 + " Wins!");
+                    pw.println("Winner: " + name2);
                 }
                 
 
@@ -95,6 +119,13 @@ public class Main {
 
 
         }
+        if (!winner) {
+            IO.println("Game Ends in a Draw!");
+            pw.println("Result: Draw");
+        }
+
+        pw.println("------------------");
+        pw.close();
     }
     //checks to see if the move is valid
      public boolean validMove(String[][]board, int column) {
