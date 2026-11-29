@@ -169,5 +169,5 @@ Roadmap
 - [ ] Be able to play against computer for practice
 - [ ] Be able to undo last move
 
-Video Demo
+Demo
 [Video walkthrough](https://youtu.be/IdXW52RcwzU)
