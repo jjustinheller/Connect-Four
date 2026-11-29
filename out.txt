@@ -1,12 +1,20 @@
 Player 1 (X): Justin
-Player 2 (X): Ethan
+Player 2 (O): Ethan
 Winner: Justin
 ------------------
 Player 1 (X): Justin
-Player 2 (X): Ethan
+Player 2 (O): Ethan
+Winner: Ethan
+------------------
+Player 1 (X): Justin
+Player 2 (O): Ethan
+Result: Draw
+------------------
+Player 1 (X): Justin
+Player 2 (O): Ethan
 Winner: Justin
 ------------------
 Player 1 (X): Justin
-Player 2 (X): Ethan
+Player 2 (O): Ethan
 Winner: Ethan
 ------------------

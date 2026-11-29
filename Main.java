@@ -1,10 +1,10 @@
+import java.io.BufferedReader;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.PrintWriter;
 import java.util.Scanner;
-import java.io.PrintWriter;
 import java.io.FileReader;
-import java.io.FileNotFoundException;
+import java.io.IOException;
 
 public class Main {
     void main() {
@@ -19,11 +19,19 @@ public class Main {
 
         //setting up board and game
         System.out.println("Welcome to Connect Four!");
+
+        //shows history of past games
+        String viewStats = IO.readln("Do you want to view game history (y/n)\n");
+        if (viewStats.equals("y")) {
+            printHistory();
+        }
+
         String name1 = IO.readln("What is player 1 name ");
         String name2 = IO.readln("What is player 2 name ");
 
         PrintWriter pw = null;
         try {
+            //appends each result to the end of the text file
             pw = new PrintWriter(new FileOutputStream("out.txt", true));
 
         } catch (FileNotFoundException e) {
@@ -32,7 +40,7 @@ public class Main {
         }
 
         pw.println("Player 1 (X): " + name1);
-        pw.println("Player 2 (X): " + name2);
+        pw.println("Player 2 (O): " + name2);
 
 
 
@@ -127,6 +135,7 @@ public class Main {
         pw.println("------------------");
         pw.close();
     }
+    
     //checks to see if the move is valid
      public boolean validMove(String[][]board, int column) {
         if (0 >= column || column > 7) {
@@ -182,6 +191,46 @@ public class Main {
                 
         }
         return false;
+    }
+
+    //reads through text file history and prints both the players and the result from each game
+    public void printHistory () {
+        int game = 1;
+
+        try {
+            BufferedReader br = new BufferedReader(new FileReader("out.txt"));
+            String line = br.readLine();
+
+            //reads through entire text file
+            while (line != null) {
+                String[] splitLine = line.split(" ");
+
+                if (splitLine[0].equals("Player")) {
+                    if (splitLine[1].equals("1")) {
+                        IO.println("Game " + game);
+
+                    }
+                    IO.println(line);
+
+                } else if (splitLine[0].equals("Winner:") || splitLine[0].equals("Result:")) {
+                    IO.println(line);
+                    IO.println();
+                    game++;
+                }
+
+
+                line = br.readLine();
+
+            }
+
+            br.close();
+
+            if (game == 1) {
+                IO.println("No games played yet");
+            }
+        } catch(IOException e) {
+            IO.println("No games played yet");
+        }
     }
 }
          
