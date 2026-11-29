@@ -16,6 +16,7 @@ public class Main {
         String[][] board = new String[6][7];
         int column = 0;
         boolean winner = false;
+        String playAgain = "y";
 
         //setting up board and game
         System.out.println("Welcome to Connect Four!");
@@ -29,74 +30,36 @@ public class Main {
         String name1 = IO.readln("What is player 1 name ");
         String name2 = IO.readln("What is player 2 name ");
 
-        PrintWriter pw = null;
-        try {
-            //appends each result to the end of the text file
-            pw = new PrintWriter(new FileOutputStream("out.txt", true));
+        //Keeps playing new games until the user says no
+        while (playAgain.equals("y")) {
+            symbol = "";
+            turn = 0;
+            curPieces = 0;
+            winner = false;
 
-        } catch (FileNotFoundException e) {
-            IO.println("Could not open file");
-            return;
-        }
+             PrintWriter pw = null;
+            try {
+                //appends each result to the end of the text file
+                pw = new PrintWriter(new FileOutputStream("out.txt", true));
 
-        pw.println("Player 1 (X): " + name1);
-        pw.println("Player 2 (O): " + name2);
-
-
-
-        IO.println("1 2 3 4 5 6 7");
-
-        for (int i = 0; i < board.length; i++) {
-            for (int j = 0; j < board[0].length; j++) {
-                board[i][j] = ".";
+            } catch (FileNotFoundException e) {
+                IO.println("Could not open file");
+                return;
             }
 
-        }
-        for (int i = 0; i < board.length; i++) {
-            for (int j = 0; j < board[0].length; j++) {
-                IO.print(board[i][j]);
-                if (j != board[0].length - 1) {
-                    IO.print(" ");
-                }
-            }
-            IO.println();
+            pw.println("Player 1 (X): " + name1);
+            pw.println("Player 2 (O): " + name2);
 
-        }
-        // 42 pieces in a board so if that many have been placed, the board is full
-        while (!winner && curPieces != 42) {
 
-            if (turn == 0) {
-                symbol = "X";
-                System.out.println(name1 + " (X) - Choose a column:");
-                column = in.nextInt();
-                while (!(validMove(board, column))) {
-                    
-                    System.out.println("Invalid Column");
-                    System.out.println("Player 1 (X) - Choose a column:");
-                    column = in.nextInt();
-                }
-                
-            } else {
-                symbol = "O";
-                System.out.println(name2 + " (O) - Choose a column:");
-                column = in.nextInt();
-                while (!(validMove(board, column))) {
-                    
-                    System.out.println("Invalid Column");
-                    System.out.println("Player 2 (O) - Choose a column:");
-                    column = in.nextInt();
-                }
-                
 
-            }
-            for (int i = board.length - 1; i >= 0; i--) {
-                if (board[i][column - 1].equals(".")) {
-                    board[i][column - 1] = symbol;
-                    break;
-                }
-            }
-            curPieces++;
             IO.println("1 2 3 4 5 6 7");
+
+            for (int i = 0; i < board.length; i++) {
+                for (int j = 0; j < board[0].length; j++) {
+                    board[i][j] = ".";
+                }
+
+            }
             for (int i = 0; i < board.length; i++) {
                 for (int j = 0; j < board[0].length; j++) {
                     IO.print(board[i][j]);
@@ -107,33 +70,83 @@ public class Main {
                 IO.println();
 
             }
-            winner = checkForWinner(board, symbol);
-            if (winner) {
-                if (turn == 0) {
-                    IO.println(name1 + " Wins!");
-                    pw.println("Winner: " + name1);
-                }
-                else {
-                    IO.println(name2 + " Wins!");
-                    pw.println("Winner: " + name2);
-                }
-                
+            // 42 pieces in a board so if that many have been placed, the board is full
+            while (!winner && curPieces != 42) {
 
-            } else {
-                turn = (turn + 1) % 2;
+                if (turn == 0) {
+                    symbol = "X";
+                    System.out.println(name1 + " (X) - Choose a column:");
+                    column = in.nextInt();
+                    while (!(validMove(board, column))) {
+                        
+                        System.out.println("Invalid Column");
+                        System.out.println("Player 1 (X) - Choose a column:");
+                        column = in.nextInt();
+                    }
+                    
+                } else {
+                    symbol = "O";
+                    System.out.println(name2 + " (O) - Choose a column:");
+                    column = in.nextInt();
+                    while (!(validMove(board, column))) {
+                        
+                        System.out.println("Invalid Column");
+                        System.out.println("Player 2 (O) - Choose a column:");
+                        column = in.nextInt();
+                    }
+                    
+
+                }
+                for (int i = board.length - 1; i >= 0; i--) {
+                    if (board[i][column - 1].equals(".")) {
+                        board[i][column - 1] = symbol;
+                        break;
+                    }
+                }
+                curPieces++;
+                IO.println("1 2 3 4 5 6 7");
+                for (int i = 0; i < board.length; i++) {
+                    for (int j = 0; j < board[0].length; j++) {
+                        IO.print(board[i][j]);
+                        if (j != board[0].length - 1) {
+                            IO.print(" ");
+                        }
+                    }
+                    IO.println();
+
+                }
+                winner = checkForWinner(board, symbol);
+                if (winner) {
+                    if (turn == 0) {
+                        IO.println(name1 + " Wins!");
+                        pw.println("Winner: " + name1);
+                    }
+                    else {
+                        IO.println(name2 + " Wins!");
+                        pw.println("Winner: " + name2);
+                    }
+                    
+
+                } else {
+                    turn = (turn + 1) % 2;
+
+
+                }
 
 
             }
+            if (!winner) {
+                IO.println("Game Ends in a Draw!");
+                pw.println("Result: Draw");
+            }
 
-
+            pw.println("------------------");
+            pw.close();
+        
+            playAgain = IO.readln("Do you want to play again(y/n)\n");
         }
-        if (!winner) {
-            IO.println("Game Ends in a Draw!");
-            pw.println("Result: Draw");
-        }
 
-        pw.println("------------------");
-        pw.close();
+        
     }
     
     //checks to see if the move is valid
